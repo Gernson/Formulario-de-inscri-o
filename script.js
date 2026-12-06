@@ -16,3 +16,9 @@ function validarTelefone() {
 
   return mostrarErro("telefone", ok ? "" : "Insira um número de telefone válido");
 }
+function validarEmail() {
+  const v = document.getElementById("email").value.trim();
+  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+  return mostrarErro("email", ok ? "" : "Insira um e-mail válido");
+}
