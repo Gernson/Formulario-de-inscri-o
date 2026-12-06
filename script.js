@@ -45,3 +45,28 @@ function validarCpf() {
 
   return mostrarErro("cpf", cpfValido(v) ? "" : "Insira um CPF válido");
 }
+function validarNascimento() {
+  const v = document.getElementById("nascimento").value.trim();
+  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v);
+
+  let msg = "";
+
+  if (!m) {
+    msg = "Insira a data no formato dd/mm/aaaa";
+  } else {
+    const [, dia, mes, ano] = m.map(Number);
+    const data = new Date(ano, mes - 1, dia);
+
+    if (
+      data.getFullYear() !== ano ||
+      data.getMonth() !== mes - 1 ||
+      data.getDate() !== dia
+    ) {
+      msg = "Essa data não existe";
+    } else if (data > new Date()) {
+      msg = "A data não pode ser no futuro";
+    }
+  }
+
+  return mostrarErro("nascimento", msg);
+}
