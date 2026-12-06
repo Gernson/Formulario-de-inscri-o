@@ -1,8 +1,8 @@
-const form = document.getElementById("formulario");
+const form = document.getElementById("form-inscricao");
 
 function mostrarErro(id, mensagem) {
   const input = document.getElementById(id);
-  const span = input.parentElement.querySelector(".erro");
+  const span = input.parentElement.querySelector(".mensagem-erro");
 
   span.textContent = mensagem;
   input.classList.toggle("invalido", mensagem !== "");
