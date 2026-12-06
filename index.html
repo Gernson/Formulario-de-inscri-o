@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Formulário de Inscrição - Programa Trilhas</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <section class="formulario">
+
+            <header>
+                <h1>Formulário de inscrição</h1>
+
+                <p>
+                    Preencha os dados abaixo para fazer sua 
+                    inscrição no Programa Trilhas.
+                </p>
+            </header>
+            <form id="form-inscricao" novalidate>
+
+                <h2>Informações do participante</h2>
+
+                <!-- nome -->
+                <div class="campo">
+                    <label for="nome">Nome completo</label>
+                    <input type="text" id="nome" name="nome"
+                           placeholder="Seu nome completo">
+                </div>
+
+                <!-- data de nascimento -->
+                <div class="campo">
+                    <label for="nascimento">Data de nascimento</label>
+                    <input type="text" id="nascimento" 
+                           name="nascimento"
+                           placeholder=" 00/00/0000"
+                           inputmode="numeric"
+                           maxlength="10"
+                           aria-describedby="erro-nascimento">
+
+                    <span class="mensagem-erro" 
+                          id="erro-nascimento"
+                          aria-live="polite"></span>
+                </div>
+                <!-- cpf -->
+                <div class="campo">
+                    <label for="cpf">CPF</label>
+                    <input type="text" id="cpf" name="cpf"
+                           placeholder="000.000.000-00"
+                           inputmode="numeric"
+                           maxlength="14"
+                           aria-describedby="erro-cpf">
+
+                    <span class="mensagem-erro" 
+                          id="erro-cpf"
+                          aria-live="polite"></span>
+                </div>
+                <!-- sexo -->
+                <div class="campo">
+                    <label for="sexo">Sexo</label>
+
+                    <select id="sexo" name="sexo">
+                        <option value="">Selecione</option>
+                        <option value="masculino">Masculino</option>
+                        <option value="feminino">Feminino</option>
+                        <option value="outro">Outro</option>
+                    </select>
+                </div>
+                <!-- email -->
+                <div class="campo">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="seu@email.com"
+                           aria-describedby="erro-email">
+
+                    <span class="mensagem-erro"
+                          id="erro-email"
+                          aria-live="polite"></span>
+                </div>
+                <!-- telefone -->
+                <div class="campo">
+                    <label for="telefone">Telefone</label>
+                    <input type="tel" id="telefone" name="telefone"
+                           placeholder="(98) 99999-9999"
+                           aria-describedby="erro-telefone">
+
+                    <span class="mensagem-erro"
+                          id="erro-telefone"
+                          aria-live="polite"></span>
+                </div>
+                <!-- termos e condiçoes -->
+                <div class="termos">
+                    <input type="checkbox" id="termos" name="termos">
+
+                    <label for="termos">
+                        Declaro que li e concordo com os
+                        <strong>Termos e Condições</strong> e com a
+                        <strong>Política de Privacidade.</strong>
+                    </label>
+                </div>
+                <!-- Botões -->
+                <div class="botoes">
+                    <button type="button" class="btn-cancelar">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn-inscricao">
+                        Fazer inscrição
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+        <!-- painel lateral -->
+        <aside class="painel-lateral">
+
+            <img class="Ilustration"
+                 src="assets/Ilustration.png"
+                 alt=" foto do lado dos livros">
+
+            <img class="logo-trilhas-inova"
+                 src="assets/logo-trilhas-inova.png"
+                 alt=" Programa Trilhas">
+
+        </aside>
+
+    </main>
+
+</body>
+</html>
