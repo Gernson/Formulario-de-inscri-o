@@ -70,3 +70,9 @@ function validarNascimento() {
 
   return mostrarErro("nascimento", msg);
 }
+const campos = [
+  { id: "nascimento", validar: validarNascimento },
+  { id: "cpf", validar: validarCpf },
+  { id: "email", validar: validarEmail },
+  { id: "telefone", validar: validarTelefone }
+];
