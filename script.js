@@ -76,3 +76,7 @@ const campos = [
   { id: "email", validar: validarEmail },
   { id: "telefone", validar: validarTelefone }
 ];
+campos.forEach ((campo) => {
+  const input = document.getElementById(campo.id);
+ input.addEventListener("input", campo.validar);
+});
