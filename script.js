@@ -22,3 +22,26 @@ function validarEmail() {
 
   return mostrarErro("email", ok ? "" : "Insira um e-mail válido");
 }
+function cpfValido(cpf) {
+  if (!/^\d{11}$/.test(cpf) || /^(\d)\1{10}$/.test(cpf)) return false;
+
+  for (let t = 9; t < 11; t++) {
+    let soma = 0;
+
+    for (let i = 0; i < t; i++) {
+      soma += Number(cpf[i]) * (t + 1 - i);
+    }
+
+    const digito = ((soma * 10) % 11) % 10;
+
+    if (digito !== Number(cpf[t])) return false;
+  }
+
+  return true;
+}
+
+function validarCpf() {
+  const v = document.getElementById("cpf").value.replace(/[.\-\s]/g, "");
+
+  return mostrarErro("cpf", cpfValido(v) ? "" : "Insira um CPF válido");
+}
