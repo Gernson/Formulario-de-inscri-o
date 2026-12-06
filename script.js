@@ -78,7 +78,7 @@ const campos = [
 ];
 campos.forEach ((campo) => {
   const input = document.getElementById(campo.id);
- input.addEventListener("input", campo.validar);
+  input.addEventListener("input", campo.validar);
 });
 form.addEventListener("submit", function (e) {
   e.preventDefault();
