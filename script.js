@@ -80,3 +80,12 @@ campos.forEach ((campo) => {
   const input = document.getElementById(campo.id);
  input.addEventListener("input", campo.validar);
 });
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const resultados = campos.map(campo => campo.validar());
+
+  if (resultados.every(Boolean)) {
+    alert("Inscrição realizada!");
+  }
+});
